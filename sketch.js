@@ -916,7 +916,19 @@ async function load() {
 // 불러오기가 끝난 뒤에야 "전시관 없음" 글귀를 보여줌 (불러오는 동안 잠깐 깜빡이지 않게)
 Promise.all([load(), loadComments()])
   .then(reorderWindows)
+  .then(openHallFromUrl)
   .finally(() => document.body.classList.add('loaded'));
+
+// 도록 QR: 주소가 ?hall=ID 면 (ID = halls 테이블의 id, 순서 번호 아님)
+// 다 불러오고 순서 정렬이 끝난 뒤 그 전시관을 바로 열어줌. 없는 id면 평소 첫 화면.
+function openHallFromUrl() {
+  const id = Number(new URLSearchParams(location.search).get('hall'));
+  if (!id) return;
+  const index = halls.findIndex((h) => h.id === id);
+  if (index < 0) return;
+  splash?.remove();          // 첫 화면 그림은 건너뜀
+  openGallery(index + 1);    // 정렬된 뒤의 번호(전시관 N)로 열기
+}
 
 // ───────── 그림판: 붓 / 지우개 / 물감 채우기 / 색 고르기 / 도형 ─────────
 
