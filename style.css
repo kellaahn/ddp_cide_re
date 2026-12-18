@@ -1,3 +1,9 @@
+/* 마우스 커서: 잘 보이게 크게 (32px) */
+:root{
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 2V26L10 20.5L14 29.5L18 27.8L14 19H22Z' fill='%23111' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, default;   /* 보통 화살표 */
+  --hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M11 16V5.5a2.5 2.5 0 0 1 5 0V13.5a2.5 2.5 0 0 1 5 .5v1a2.5 2.5 0 0 1 5 .5V22c0 4.4-3.1 8-7.5 8h-2.5c-2.6 0-4.3-1.2-5.8-3.3L5.2 21.6a2.3 2.3 0 0 1 3.4-3L11 21Z' fill='%23111' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 13 3, pointer;     /* 누를 수 있는 곳 (손가락) */
+}
+
 *{
   margin: 0;
   padding: 0;
@@ -10,6 +16,7 @@ html, body{
   overflow: hidden;
 }
 body{
+  cursor: var(--arrow);
   display: flex;
   flex-direction: column;
   font-family: "Noto Sans KR", sans-serif;   /* 사이트 모든 글자: 노토 산스 KR */
@@ -64,7 +71,7 @@ button, input, textarea{
   border: 1px solid #000;
   background: #fff;
   line-height: 1;
-  cursor: pointer;
+  cursor: var(--hand);
 }
 .add-btn{
   font-size: 24px;
@@ -144,7 +151,7 @@ button, input, textarea{
   background: #fff;
   font-size: 15px;
   line-height: 1;
-  cursor: pointer;
+  cursor: var(--hand);
 }
 .window-del:hover{
   background: #c0392b;
@@ -163,7 +170,7 @@ button, input, textarea{
   color: #000;
   font: inherit;
   text-align: left;
-  cursor: pointer;
+  cursor: var(--hand);
   container-type: inline-size;   /* 창이 좁아지면 '입장 →'을 숨기려고 */
 }
 /* [큰 숫자][전·시·관 세로] — 아랫선 맞춤 */
@@ -286,7 +293,7 @@ body.loaded .windows:empty + .intro{
   background: none;
   font-size: 22px;
   line-height: 1;
-  cursor: pointer;
+  cursor: var(--hand);
   outline: none;
 }
 .modal-close:hover{
@@ -340,7 +347,7 @@ body.loaded .windows:empty + .intro{
   background: #000;
   color: #fff;
   font-size: 14px;
-  cursor: pointer;
+  cursor: var(--hand);
 }
 .submit-btn:hover{
   background: #fff;
@@ -447,29 +454,42 @@ body.loaded .windows:empty + .intro{
 }
 .gallery-top{
   justify-content: flex-end;   /* [댓글 달기][전시관 설계하기]: 오른쪽 위 */
-  gap: 8px;                    /* 두 버튼 사이 간격 */
+  gap: 0;
+  padding: 0;
 }
+/* 세 버튼: 메인 화면 전시관 칸과 같은 크기(폭 = 화면의 1/10, 높이 = 칸 머리줄)·같은 선(1px 검정) */
 .comment-btn,
 .design-btn,
 .gallery-home{
-  padding: 8px 16px;
-  border: 1px solid #111;
+  --cell-w: 10vw;              /* 전시관 칸 한 개 폭 */
+  --cell-h: 66px;              /* 전시관 칸 머리줄 높이 */
+  width: var(--cell-w);
+  height: var(--cell-h);
+  padding: 0 8px;
+  border: none;
+  border-bottom: 1px solid #000;
   background: none;
-  color: #111;
+  color: #000;
   font: inherit;
-  letter-spacing: inherit;
-  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  cursor: var(--hand);
 }
-/* 메인으로: 왼쪽 위 */
+.comment-btn,
+.design-btn{
+  border-left: 1px solid #000;   /* 칸끼리 선 하나를 같이 씀 */
+}
+/* 메인으로: 왼쪽 위 모서리 */
 .gallery-home{
   position: absolute;
-  top: 14px;
-  left: 16px;
+  top: 0;
+  left: 0;
+  border-right: 1px solid #000;
 }
 .design-btn:hover,
 .gallery-home:hover{
-  background: #111;
-  color: #f4f3ef;
+  background: #000;
+  color: #fff;
 }
 .g-desc{
   max-width: 320px;
@@ -490,7 +510,7 @@ body.loaded .windows:empty + .intro{
   top: 0;
   left: 0;
   overflow: hidden;
-  cursor: pointer;
+  cursor: var(--hand);
   will-change: transform, width, height;
 }
 .art-item img{
@@ -571,7 +591,7 @@ body.loaded .windows:empty + .intro{
   background: #f4f3ef;
   font: inherit;
   letter-spacing: inherit;
-  cursor: pointer;
+  cursor: var(--hand);
 }
 .design-back:hover{
   background: #111;
@@ -599,7 +619,7 @@ body.loaded .windows:empty + .intro{
   stroke: #111;
   stroke-width: 1.2;
   pointer-events: stroke;
-  cursor: pointer;
+  cursor: var(--hand);
 }
 .edge:hover{
   stroke: #c0392b;
@@ -638,7 +658,7 @@ body.loaded .windows:empty + .intro{
   background: none;
   font-size: 14px;
   line-height: 1;
-  cursor: pointer;
+  cursor: var(--hand);
 }
 .node-del:hover{
   color: #c0392b;
@@ -766,8 +786,8 @@ textarea.node-field{
 }
 .comment-btn.is-on,
 .comment-btn.is-on:hover{
-  background: #111;
-  color: #f4f3ef;
+  background: #000;
+  color: #fff;
 }
 /* 가운데 작품 말고는 살짝 흐리게 */
 .art-item{
@@ -783,10 +803,10 @@ textarea.node-field{
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M2 24V13A11 11 0 1 1 13 24Z' fill='%23fff' stroke='%23111' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E") 2 24, crosshair;
 }
 .gallery.comment-mode .art-item.is-active{
-  cursor: default;                 /* 가운데 작품 위에서는 보통 커서 */
+  cursor: var(--arrow);                 /* 가운데 작품 위에서는 보통 커서 */
 }
 .gallery.comment-mode button{
-  cursor: pointer;
+  cursor: var(--hand);
 }
 
 /* 클릭한 자리에 쓰는 글: 상자 없이 글자와 깜빡이는 커서만 */
@@ -862,7 +882,7 @@ textarea.node-field{
   background: none;
   font-size: 22px;
   line-height: 1;
-  cursor: pointer;
+  cursor: var(--hand);
 }
 .paint-close:hover{
   background: #000;
@@ -889,7 +909,7 @@ textarea.node-field{
   background: #fff;
   font-size: 13px;
   text-align: left;
-  cursor: pointer;
+  cursor: var(--hand);
 }
 .paint-tools [data-tool]:hover,
 .paint-undo:not(:disabled):hover{
@@ -897,7 +917,7 @@ textarea.node-field{
 }
 .paint-undo:disabled{
   color: #bbb;                   /* 되돌릴 게 없을 때 흐리게 */
-  cursor: default;
+  cursor: var(--arrow);
 }
 .paint-tools [data-tool].is-on{
   background: #000;              /* 고른 도구는 검정 */
@@ -917,7 +937,7 @@ textarea.node-field{
   padding: 0 6px;
   border: 1px solid transparent;
   background: none;
-  cursor: pointer;
+  cursor: var(--hand);
 }
 .paint-sizes i{
   flex: 1;
@@ -967,7 +987,7 @@ textarea.node-field{
   width: 32px;
   height: 32px;
   border: 1px solid #000;
-  cursor: pointer;
+  cursor: var(--hand);
 }
 .paint-current input{
   display: block;
@@ -975,7 +995,7 @@ textarea.node-field{
   height: 100%;
   padding: 0;
   border: none;
-  cursor: pointer;
+  cursor: var(--hand);
 }
 .paint-current input::-webkit-color-swatch-wrapper{ padding: 0; }
 .paint-current input::-webkit-color-swatch{ border: none; }
@@ -991,7 +1011,7 @@ textarea.node-field{
   border: none;
   border-right: 1px solid #000;
   border-bottom: 1px solid #000;
-  cursor: pointer;
+  cursor: var(--hand);
 }
 .paint-palette button:hover{
   outline: 2px solid #000;
@@ -1017,7 +1037,7 @@ textarea.node-field{
   color: #fff;
   font-size: 13px;
   letter-spacing: 0.05em;
-  cursor: pointer;
+  cursor: var(--hand);
 }
 .paint-upload-btn:hover,
 .paint-upload-go:hover{
@@ -1027,7 +1047,7 @@ textarea.node-field{
 .paint-upload-btn:disabled{
   background: #fff;
   color: #999;
-  cursor: default;
+  cursor: var(--arrow);
 }
 /* 올릴 전시관·제목·작가 고르는 줄 */
 .paint-upload{
@@ -1065,7 +1085,7 @@ textarea.node-field{
   background: #fff;
   font: inherit;
   font-size: 13px;
-  cursor: pointer;
+  cursor: var(--hand);
 }
 .paint-upload-cancel:hover{
   background: rgba(17, 17, 17, 0.08);
@@ -1155,18 +1175,16 @@ textarea.node-field{
   .gallery{
     font-size: 12px;
   }
-  .gallery-top{
-    padding: 12px;
-    gap: 6px;
-  }
-  .gallery-home{
-    top: 12px;
-    left: 12px;
-  }
+  /* 휴대폰: 세 버튼이 위쪽 한 줄을 3칸으로 똑같이 나눔 (높이 = 휴대폰 전시관 칸 머리줄) */
   .comment-btn,
   .design-btn,
   .gallery-home{
-    padding: 8px 10px;
+    --cell-w: calc(100vw / 3);
+    --cell-h: 53px;
+    padding: 0 4px;
+  }
+  .comment-btn{
+    border-left: none;            /* '메인으로' 오른쪽 선과 겹치지 않게 */
   }
   .gallery-bottom{
     padding: 12px;
